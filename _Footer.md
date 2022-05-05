@@ -1,0 +1,1 @@
+[`big-number-rules` 🔢 ](https://github.com/shuckster/eslint-plugin-big-number-rules) | [on npm](https://www.npmjs.com/package/eslint-plugin-big-number-rules) | [docs home](https://github.com/shuckster/eslint-plugin-big-number-rules/wiki) | [top of page](#)
