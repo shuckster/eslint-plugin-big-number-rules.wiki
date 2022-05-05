@@ -6,7 +6,7 @@ $ pnpm i eslint-plugin-big-number-rules --save-dev
 
 - [Installation + Configuration](https://github.com/shuckster/eslint-plugin-big-number-rules/wiki#installation)
 
-## Customisation
+## Using different libraries
 
 Want to use something other than `bignumber.js`? Or use its shorter method-names such as `pow` and `div` instead of `exponentiatedBy` and `dividedBy`?
 
