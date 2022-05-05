@@ -1,9 +1,5 @@
 # `big-number-rules` 🔢 docs
 
-```sh
-$ pnpm i eslint-plugin-big-number-rules --save-dev
-```
-
 Scroll down for:
 
 - [Installation + Configuration](#installation)
