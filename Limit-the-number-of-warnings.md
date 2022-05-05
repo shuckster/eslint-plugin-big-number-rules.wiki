@@ -1,0 +1,84 @@
+# `big-number-rules` 🔢 docs
+
+```sh
+$ pnpm i eslint-plugin-big-number-rules --save-dev
+```
+
+- [Installation + Configuration](https://github.com/shuckster/eslint-plugin-big-number-rules/wiki#installation)
+
+## Limiting the number of warnings
+
+The plugin supports `importDeclaration` and `importSpecifier` options.
+
+If set, rules will only apply to files with the desired `import`, and optionally, the specifier too.
+
+For example:
+
+```json
+// .eslintrc
+{
+  "plugins": ["big-number-rules"],
+  "settings": {
+    "big-number-rules": {
+      // Specify the following if you want rules to
+      // apply only to files with this declaration:
+      //
+      //   import ... from 'bignumber.js'
+      //
+      "importDeclaration": "bignumber.js",
+
+      // Optionally, you can also apply rules only when
+      // importing the desired specifier from such
+      // declarations:
+      //
+      //   import BigNumber from 'bignumber.js'
+      //
+      "importSpecifier": "BigNumber"
+    }
+  }
+}
+```
+
+Now, rules will only be applied to files that have the following import:
+
+```js
+// sum.js
+import BigNumber from 'bignumber.js'
+
+const sum = 1 + 2
+//          ^^^^^ - Is this a financial calculation?
+//                  (big-number-rules/arithmetic)
+
+...
+```
+
+```json
+// .eslintrc
+{
+  "plugins": ["big-number-rules"],
+  "settings": {
+    "big-number-rules": {
+      "importDeclaration": "bignumber.js",
+      "importSpecifier": "BigNumber"
+    }
+  }
+}
+```
+
+For now this is ESM only, so it won't work with `require()` I'm afraid.
+
+## Manual strategies
+
+By default, `importDeclaration` and `importSpecifier` are both set to `"__IGNORE__"`, meaning all files that eslint is interested in will be processed.
+
+Leaving this default in place on a large project will likely result in looooads of warnings. It's not like we use `===` just for arithmetic, right? :)
+
+There are a few strategies we can employ to keep the number of warnings down to something useful:
+
+1. Read all of the warnings and address the ones that need addressing
+
+2. Add line-by-line and file-by-file ignore comments
+
+3. Centralise your calculations into a few files only
+
+Taken in-order I think these constitute a good approach to ending up with a finance-safe codebase: Identify what needs fixing, fix them, and refactor the calculations as you go into more centralised places. You can also use a combination of `importDeclaration`/`importSpecifier` and eslint's rule-enabling comment syntax to do things file-by-file.
