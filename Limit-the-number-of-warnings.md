@@ -6,7 +6,7 @@ $ pnpm i eslint-plugin-big-number-rules --save-dev
 
 - [Installation + Configuration](https://github.com/shuckster/eslint-plugin-big-number-rules/wiki#installation)
 
-## Automatically using eslintrc settings
+## Automatically using settings
 
 The plugin supports `importDeclaration` and `importSpecifier` options.
 
