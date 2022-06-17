@@ -82,3 +82,55 @@ There are a few strategies we can employ to keep the number of warnings down to 
 3. Centralise your calculations into a few files only
 
 Taken in-order I think these constitute a good approach to ending up with a finance-safe codebase: Identify what needs fixing, fix them, and refactor the calculations as you go into more centralised places. You can also use a combination of `importDeclaration`/`importSpecifier` and eslint's rule-enabling comment syntax to do things file-by-file.
+
+### TypeScript
+
+If you use TypeScript and would like to enforce a limited API wrapper around `bignumber.js`, you can try out the following:
+
+Make a wrapper:
+
+```ts
+// large-number.ts
+
+// eslint-disable-next-line
+import BigNumber from 'bignumber.js';
+
+class LargeNumber {
+  // Enforce typings...
+  sum(...numbers: BigNumber[]) {
+    return BigNumber.sum(...numbers);
+  }
+  // etc...
+}
+```
+
+Enforce its use:
+
+```json
+// .eslintrc
+{
+  "settings": {
+    "big-number-rules": {
+      "importDeclaration": "~/large-number.js",
+      "importSpecifier": "LargeNumber",
+      "construct": "LargeNumber"
+    }
+  },
+  "rules": {
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "bignumber.js",
+            "message": "Please use 'LargeNumber' instead of 'BigNumber'"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+```json
+```
