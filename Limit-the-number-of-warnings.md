@@ -95,7 +95,7 @@ Make a wrapper:
 // eslint-disable-next-line
 import BigNumber from 'bignumber.js';
 
-class LargeNumber {
+export class LargeNumber {
   // Enforce typings...
   sum(...numbers: BigNumber[]) {
     return BigNumber.sum(...numbers);
