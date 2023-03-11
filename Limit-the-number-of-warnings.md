@@ -77,9 +77,29 @@ There are a few strategies we can employ to keep the number of warnings down to 
 
 1. Read all of the warnings and address the ones that need addressing
 
-2. Add line-by-line and file-by-file ignore comments
+2. Add line-by-line and file-by-file ignore comments, for example:
 
-3. Centralise your calculations into a few files only
+```js
+// eslint-disable-next-line big-number-rules/arithmetic
+let text = 'hello' + ' world';
+```
+
+3. Centralise your calculations into a few files only, implementing the `importDeclaration` and `importSpecifier` [options](https://github.com/shuckster/eslint-plugin-big-number-rules/wiki/Limit-the-number-of-warnings/_edit#automatically-using-settings) so that `big-number-rules` only applies to those files.
+
+4. Use `String#concat` in such files if you still need string-concatenation and don't want to be warned about using the `+` operator, eg:
+
+```js
+let text = 'hello'.concat(' world');
+```
+
+5. Use [Object.is](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is) in such files for comparison instead of `===`:
+
+```js
+if (Object.is(text, 'hello world')) {
+  console.log(text);
+}
+```
+
 
 Taken in-order I think these constitute a good approach to ending up with a finance-safe codebase: Identify what needs fixing, fix them, and refactor the calculations as you go into more centralised places. You can also use a combination of `importDeclaration`/`importSpecifier` and eslint's rule-enabling comment syntax to do things file-by-file.
 
