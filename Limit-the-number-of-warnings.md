@@ -100,6 +100,9 @@ if (Object.is(text, 'hello world')) {
 }
 ```
 
+| ✅ Since 2.0.0 |
+|----|
+| `Object.is` and `String#concat` will now be offered as alternative replacements where appropriate. |
 
 Taken in-order I think these constitute a good approach to ending up with a finance-safe codebase: Identify what needs fixing, fix them, and refactor the calculations as you go into more centralised places. You can also use a combination of `importDeclaration`/`importSpecifier` and eslint's rule-enabling comment syntax to do things file-by-file.
 
@@ -150,7 +153,4 @@ Enforce its use:
     ]
   }
 }
-```
-
-```json
 ```
