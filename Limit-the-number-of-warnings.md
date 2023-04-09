@@ -33,7 +33,17 @@ For example:
       //
       //   import BigNumber from 'bignumber.js'
       //
-      "importSpecifier": "BigNumber"
+      "importSpecifier": "BigNumber",
+
+      // Optionally, you can disable suggestions for
+      // one or more infix operators using the following
+      // setting:
+      //
+      "unsafelyIgnoreSuggestionsForOperators": []
+      //
+      // Example:
+      //
+      //   "unsafelyIgnoreSuggestionsForOperators": ["+", "+="]
     }
   }
 }
