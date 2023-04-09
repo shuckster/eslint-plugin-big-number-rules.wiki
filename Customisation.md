@@ -24,6 +24,7 @@ Here's a config that works with [big.js](http://mikemcl.github.io/big.js/):
       "supportsSum": false,
       "supportsBitwise": false,
       "supportsRound": true,
+      "unsafelyIgnoreSuggestionsForOperators": [],
       "arithmetic": {
         "+": "plus",
         "-": "minus",
