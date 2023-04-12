@@ -8,9 +8,7 @@ $ pnpm i eslint-plugin-big-number-rules --save-dev
 
 ## Automatically using settings
 
-The plugin supports `importDeclaration` and `importSpecifier` options.
-
-If set, rules will only apply to files with the desired `import`, and optionally, the specifier too.
+The plugin supports `importDeclaration` and `importSpecifier` options. If set, rules will only apply to files with the desired `import`, and optionally, the specifier too.
 
 For example:
 
@@ -94,6 +92,8 @@ There are a few strategies we can employ to keep the number of warnings down to 
 let text = 'hello' + ' world';
 ```
 
+> 👋 Note: Since 2.2.0 the above example will be correctly ignored. The plugin is now more careful when inspecting strings that are obviously not numbers.
+
 3. Centralise your calculations into a few files only, implementing the `importDeclaration` and `importSpecifier` [options](https://github.com/shuckster/eslint-plugin-big-number-rules/wiki/Limit-the-number-of-warnings/_edit#automatically-using-settings) so that `big-number-rules` only applies to those files.
 
 4. Use `String#concat` in such files if you still need string-concatenation and don't want to be warned about using the `+` operator, eg:
@@ -110,9 +110,7 @@ if (Object.is(text, 'hello world')) {
 }
 ```
 
-| ✅ Since 2.0.0 |
-|----|
-| `Object.is` and `String#concat` will now be offered as alternative replacements where appropriate. |
+> 👋 Note: Since 2.0.0 `Object.is` and `String#concat` will now be offered as alternative replacements where appropriate.
 
 Taken in-order I think these constitute a good approach to ending up with a finance-safe codebase: Identify what needs fixing, fix them, and refactor the calculations as you go into more centralised places. You can also use a combination of `importDeclaration`/`importSpecifier` and eslint's rule-enabling comment syntax to do things file-by-file.
 
